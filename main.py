@@ -1,3 +1,5 @@
+"""Write the wayin receipt to /output/entry.txt, exactly as returned."""
+
 import os
 
 RECEIPT = (
@@ -9,6 +11,8 @@ RECEIPT = (
 
 
 def main():
+    assert 1 <= len(RECEIPT) <= 400
+    assert RECEIPT.strip() == RECEIPT
     os.makedirs('/output', exist_ok=True)
     with open('/output/entry.txt', 'w', encoding='utf-8') as f:
         f.write(RECEIPT)
